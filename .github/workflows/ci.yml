@@ -1,0 +1,38 @@
+# CI: GitHub runs these checks on every push and pull request.
+# A green tick on the commit means everything passed; a red cross means something is broken.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The checks only need to read the code
+permissions:
+  contents: read
+
+jobs:
+  # React app: same commands as "npm run lint" and "npm run build" on your computer
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eurolens-web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci          # installs exactly the versions in package-lock.json
+      - run: npm run lint
+      - run: npm run build
+
+  # API and importer: check that they compile
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build Eurolens.slnx
