@@ -12,11 +12,13 @@ and shows it in a React web app.
 
 > 🚧 Work in progress
 
-<!--
 ## Screenshots
 
-![Overview page](docs/screenshots/overview.png)
--->
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/93cb8ab4-ee55-4384-98cc-02c83745d08d" alt="Overview page" width="800">
+  <br>
+  <em>Overview: latest rates with converter, search and sort</em>
+</p>
 
 ## Data source
 
