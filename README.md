@@ -7,9 +7,16 @@
 # EuroLens
 
 Collects the full history of euro exchange rates from the European Central Bank,
-stores it in PostgreSQL and analyses it with SQL.
+stores it in PostgreSQL, serves it through a REST API
+and shows it in a React web app.
 
 > 🚧 Work in progress
+
+<!--
+## Screenshots
+
+![Overview page](docs/screenshots/overview.png)
+-->
 
 ## Data source
 
@@ -22,7 +29,31 @@ They are not transaction rates.
 Each rate means: **1 euro = X units of the foreign currency**.
 When the value goes up, the euro has strengthened against that currency.
 
-## How it works
+The ECB does not publish on weekends and public holidays: the "latest" rates are those
+of the last published day, and the "previous day" is the published day before it
+(on a Monday, the Friday before).
+
+## Architecture
+
+```
+ECB (ZIP with CSV)
+        │
+        ▼
+EuroLens.Importer  (.NET console app)   downloads, cleans and loads the rates
+        │
+        ▼
+PostgreSQL         (Docker)             exchange_rates table, 220k+ rows since 1999
+        │
+        ▼
+EuroLens.Api       (ASP.NET Core)       REST endpoints, SQL queries with Npgsql
+        │
+        ▼
+eurolens-web       (React + TypeScript) Overview page in the browser
+```
+
+## Features
+
+### Importer
 
 1. Downloads the ECB history file (ZIP with a CSV) over HTTP.
 2. Parses the CSV with the invariant culture, so results don't depend on the computer's language settings.
@@ -33,21 +64,69 @@ When the value goes up, the euro has strengthened against that currency.
    - **Idempotent:** `ON CONFLICT DO NOTHING` on the primary key (date + currency) means re-running never creates duplicates.
    - **Fast and safe:** parameterized, prepared statements inside a single transaction.
 
+### REST API (`EuroLens.Api`)
+
+| Endpoint | Returns |
+|---|---|
+| `GET /currencies` | Every currency: first and last date with data, and whether it is active |
+| `GET /rates/latest` | The latest rate of every currency, the rate of the previous published day and the change (%) |
+
+Example item from `/rates/latest`:
+
+```json
+{
+  "date": "2026-12-24",
+  "code": "BRL",
+  "value": 6.041800,
+  "previousValue": 6.035200,
+  "changePct": 0.11
+}
+```
+
+`previousValue` and `changePct` are `null` when a currency has no rate on the previous day.
+
+### Web app (`eurolens-web`)
+
+- **Overview:** one card per currency with its flag, name and the latest rate
+- **Converter:** change the amount in the title ("Worth of 100 EUR") and every card is recalculated
+- **Daily change:** ▲ / ▼ badge with the change of the euro's rate since the previous published day
+- **Sort** by the biggest rise or fall of the euro
+- **Search** by currency name or code
+
+See [eurolens-web/README.md](eurolens-web/README.md) for details.
+
 ## Current status
 
 - [x] Download the ECB history file
 - [x] Read and clean the CSV
 - [x] Save rates to PostgreSQL
 - [x] Incremental, idempotent load
-- [ ] Daily scheduled run
-- [ ] SQL analysis
-- [ ] REST API (ASP.NET Core)
-- [ ] Charts
+- [x] REST API (ASP.NET Core): currencies and latest rates with daily change
+- [x] Web app (React + TypeScript): Overview page with converter, search and sort
+- [x] Daily scheduled run of the importer
+- [ ] Change over longer periods (1 week, 1 month, 1 year)
+- [ ] History page with charts for each currency
 - [ ] Unit tests (xUnit)
+- [ ] Deploy online
+- [ ] Cross with World Bank and/or Eurostat data (see below)
+
+## Roadmap: crossing with other data sources
+
+Exchange rates alone show how much of each currency 1 euro buys, but not **what that money is worth**
+in each country: "1 euro = 17,000 rupiah" only reflects the size of the currency's unit.
+
+The next step is to cross the ECB rates with data from the **World Bank** and/or **Eurostat**, such as:
+
+- **Purchasing power parities (PPP)** and **price level indices**: where 1 euro goes further
+- **Inflation** (e.g. Eurostat's HICP): how the real value of money changes over time
+- **Economic indicators** (e.g. GDP per capita): context for the currency movements
+
+This would answer questions like *"Where does 1 € buy the most?"*, which exchange rates cannot answer on their own.
 
 ## How to run
 
-Requirements: [.NET SDK](https://dotnet.microsoft.com/download) and [Docker](https://www.docker.com/).
+Requirements: [.NET SDK](https://dotnet.microsoft.com/download), [Docker](https://www.docker.com/)
+and [Node.js](https://nodejs.org/) (for the web app).
 
 **1. Start PostgreSQL**
 
@@ -61,7 +140,7 @@ docker run --name eurolens-db -e POSTGRES_PASSWORD=your-password -e POSTGRES_DB=
 docker exec -i eurolens-db psql -U postgres -d eurolens < db/schema.sql
 ```
 
-**3. Set the connection string**
+**3. Set the connection string** (used by both the importer and the API)
 
 ```
 setx EUROLENS_DB "Host=localhost;Port=5433;Database=eurolens;Username=postgres;Password=your-password"
@@ -76,3 +155,32 @@ dotnet run --project EuroLens.Importer
 ```
 
 The first run loads the full history (220k+ rates). Later runs only add new dates.
+
+**5. Start the API**
+
+```
+dotnet run --project EuroLens.Api
+```
+
+It listens on `http://localhost:5267`.
+
+**6. Start the web app** (in another terminal)
+
+```
+cd eurolens-web
+npm install
+npm run dev
+```
+
+Then open the address Vite shows (usually `http://localhost:5173`).
+In development, Vite forwards the API requests to `http://localhost:5267`.
+
+## Project structure
+
+```
+EuroLens.Importer/   downloads the ECB file and loads it into PostgreSQL
+EuroLens.Api/        REST API (Endpoints/ and Models/)
+eurolens-web/        React + TypeScript web app
+db/schema.sql        table definition
+docs/                logos and images for the README
+```
