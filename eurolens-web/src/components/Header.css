@@ -1,0 +1,90 @@
+/* The whole top bar: logo on the left, links on the right (but not at the very edge) */
+.nav {
+    /* #root is only 1126px wide, so we break out of it to fill the whole screen width */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    box-sizing: border-box;
+
+    /* Stays glued to the top while scrolling */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-between;   /* logo on the left, links on the right side */
+    align-items: center;              /* both vertically centred */
+    padding: 0.4rem 4%;
+    margin-bottom: 2rem;
+
+    /* Glass effect: see-through dark with blur behind */
+    background: rgba(11, 17, 32, 0.55);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Thin glowing line at the bottom, cyan in the middle fading at the edges */
+.nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.5), rgba(99, 102, 241, 0.5), transparent);
+}
+
+/* The link around the logo: no extra space under the image */
+.nav-home {
+    display: block;
+    line-height: 0;
+}
+
+/* Logo image (trimmed, no empty space around it). Without a height it would show at its real size (432 x 249 px) */
+.nav-logo {
+    height: 50px;
+    display: block;
+}
+
+/* The list of links: no bullets, side by side */
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0 8% 0 0;   /* a bit of empty space between the links and the right edge */
+    padding: 0;
+}
+
+/* Each link: light text, no underline */
+.nav-links a {
+    position: relative;
+    display: block;
+    padding: 0.3rem 0;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+/* A thin cyan line under the link, hidden (width 0) until the mouse is over it */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #22d3ee, #6366f1);
+    transition: width 0.25s ease;
+}
+
+/* Mouse over a link: it turns the same blue as "Lens" in the logo and the line grows in */
+.nav-links a:hover {
+    color: #22d3ee;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
