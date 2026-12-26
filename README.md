@@ -14,11 +14,16 @@ and shows it in a React web app.
 
 ## Screenshots
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/93cb8ab4-ee55-4384-98cc-02c83745d08d" alt="Overview page" width="800">
-  <br>
-  <em>Overview: latest rates with converter, search and sort</em>
-</p>
+<table>
+  <tr>
+    <td width="50%"><img src="https://github.com/user-attachments/assets/93cb8ab4-ee55-4384-98cc-02c83745d08d" alt="Overview page with one card per currency"></td>
+    <td width="50%"><img src="https://github.com/user-attachments/assets/dd1c1040-a6cf-4ea3-869c-87823863d084" alt="Currency page with the history chart of one currency"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Overview</b>: latest rates with converter, search and sort</sub></td>
+    <td align="center"><sub><b>Currency page</b>: history since 1999, with highs, lows and biggest moves</sub></td>
+  </tr>
+</table>
 
 ## Data source
 
