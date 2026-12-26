@@ -1,0 +1,132 @@
+/* Styles for the page of one currency (on the site's dark gradient background, see index.css) */
+
+/* Box around the chart: same "frosted glass" as the cards on the Overview page */
+.currency-chart {
+  /* Colours of the chart, used in CurrencyPage.tsx as var(--chart-...) */
+  --chart-line: #22d3ee;
+  --chart-grid: rgba(255, 255, 255, 0.07);
+  --chart-cursor: rgba(255, 255, 255, 0.25);   /* vertical line under the mouse */
+  --chart-text: #94a3b8;
+  --chart-tooltip-bg: #111827;
+
+  margin: 0 15px 2rem;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Title: same look as .overview-title, lined up with the left edge of the chart box */
+.currency-title {
+  margin: 0 15px 18px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+  text-align: left;
+}
+
+/* Currency code in the logo's cyan-to-indigo gradient, like "EUR" on the Overview page */
+.currency-highlight {
+  background: linear-gradient(90deg, #22d3ee, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The two dates side by side, lined up with the left edge of the chart box */
+.currency-dates {
+  display: flex;
+  flex-wrap: wrap;          /* on a narrow screen "To" drops under "From" */
+  gap: 10px 20px;
+  margin: 0 15px 18px;
+}
+
+/* "From" / "To" next to its field */
+.currency-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+/* Date field: rounded and see-through, like the search on the Overview page */
+.currency-date-input {
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f8fafc;
+  font: inherit;
+  line-height: 1.2;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.currency-date-input:hover {
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+/* While choosing: cyan border */
+.currency-date-input:focus {
+  border-color: rgba(34, 211, 238, 0.6);
+  background-color: rgba(34, 211, 238, 0.06);
+}
+
+/* The calendar icon */
+.currency-date-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+/* Quick periods (1M, 6M...): margin-left auto pushes them to the right edge of the chart box */
+.period-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* Each button: small rounded label, like the sort buttons on the Overview page */
+.period-button {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.period-button:hover {
+  border-color: rgba(34, 211, 238, 0.6);
+  background: rgba(34, 211, 238, 0.12);
+  color: #22d3ee;
+}
+
+/* Box with the date and the rate when the mouse is over the chart */
+.chart-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: var(--chart-tooltip-bg);
+  font-size: 14px;
+  text-align: left;
+}
+
+.chart-tooltip-date {
+  color: var(--chart-text);
+}
+
+.chart-tooltip-value {
+  color: #f8fafc;
+}
+

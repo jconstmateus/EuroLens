@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router"
 import { currencyInfo } from "../currencyInfo"
 import CurrencyFlag from "../components/CurrencyFlag"
 import "./Overview.css"
 
-// Same fields as the LatestRate record in the API.
+// Same fields as the DailyRate record in the API.
 // previousValue and changePct are null when the currency has no rate on the previous day
 type Rate = {
     date: string;
@@ -134,7 +135,7 @@ function Overview() {
             {/* Display of each rates*/}
             <div className="rate-grid">
                 {sortedRates.map((rate) =>
-                    <div className="rate-card" key={rate.code}>
+                    <Link to={`/currency/${rate.code}`} className="rate-card" key={rate.code}>
                         {/* Flag on left */}
                         <CurrencyFlag code={rate.code} />
 
@@ -152,7 +153,7 @@ function Overview() {
                             >
                                 {rate.changePct > 0 ? "▲" : rate.changePct < 0 ? "▼" : "•"} {Math.abs(rate.changePct).toFixed(2)}%
                             </span>}
-                    </div>
+                    </Link>
                 )}
             </div>
 

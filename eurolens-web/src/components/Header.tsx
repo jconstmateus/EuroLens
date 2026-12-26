@@ -1,5 +1,6 @@
 import logo from "../assets/logo_dark_cropped.png";
 import "./Header.css"
+import { Link } from "react-router";
 
 // Top bar shown on every page: logo on the left, links to the pages on the right
 function Header() {
@@ -7,18 +8,17 @@ function Header() {
     return (
         <nav className="nav">
             {/* Clicking the logo goes back to the home page */}
-            <a href="/" className="nav-home">
+            <Link to = "/" className="nav-home">
                 <img className="nav-logo" src={logo} alt="EuroLens logo" />
-            </a>
+            </Link>
 
-            {/* The links are a list: one <li> per link (only Overview exists for now) */}
             <ul className="nav-links">
-                <li><a href="/">Overview</a></li>
-                <li><a href="#">History</a></li>
-                <li><a href="#">About</a></li>
+                <li><Link to = "/"> Overview </Link></li>
+                <li><Link to = "/"> About </Link></li>
             </ul>
         </nav>
     );
 }
 
 export default Header;
+ 
