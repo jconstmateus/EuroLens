@@ -16,8 +16,8 @@ and shows it in a React web app.
 
 <table>
   <tr>
-    <td width="50%"><img src="https://github.com/user-attachments/assets/57605539-d5de-4521-a60c-44a8264f1425" alt="Overview page with one card per currency"></td>
-    <td width="50%"><img alt="image" src="https://github.com/user-attachments/assets/3fe02d4b-957a-4b45-9a80-c3d3a38bb5cf" alt="Currency page with the history chart of one currency"></td>
+    <td width="50%"><img alt="Overview page" src="https://github.com/user-attachments/assets/a3b1a05c-f4aa-47db-a35b-03e23efd8c33" alt="Overview page with one card per currency"></td>
+    <td width="50%"><img alt="History page" src="https://github.com/user-attachments/assets/0c480a75-8afe-4222-9526-5f7e755cf8b9" alt="Currency page with the history chart of one currency"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>Overview</b>: latest rates with converter, search and sort</sub></td>
