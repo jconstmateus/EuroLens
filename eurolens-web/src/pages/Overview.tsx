@@ -24,7 +24,25 @@ function currencyName(code: string) {
 
 // Convert value for display
 function formatValue(value: number) {
-    return value.toLocaleString("en-GB", { maximumFractionDigits: 4 });
+    const digits = value >= 100 ? 2 : 4;    // always the same number of decimals
+    return value.toLocaleString("en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+// Main currencies, shown bigger at the top (in this order)
+const mainCurrencies = ["USD", "GBP", "CHF", "JPY"];
+
+// Change from the previous published day: green up, red down
+function RateChange({ rate }: { rate: Rate }) {
+    if (rate.changePct === null) return null;
+
+    return (
+        <span
+            className={`rate-change ${rate.changePct > 0 ? "up" : rate.changePct < 0 ? "down" : "flat"}`}
+            title={`Change of the EUR/${rate.code} rate. Previous day: 1 EUR = ${rate.previousValue} ${rate.code}`}
+        >
+            {rate.changePct > 0 ? "▲" : rate.changePct < 0 ? "▼" : "•"} {Math.abs(rate.changePct).toFixed(2)}%
+        </span>
+    );
 }
 
 
@@ -52,10 +70,17 @@ function Overview() {
 
 
     const searchText = search.trim().toLowerCase();
-    const filteredRates = ratesData.filter((rate) => // Search with the code and name of currency
-        currencyName(rate.code).toLowerCase().includes(searchText) ||
-        rate.code.toLowerCase().includes(searchText)
+    
+    // Table: without a search, every currency that is not at the top; with a search, all that match (code or name)
+    const filteredRates = ratesData.filter((rate) =>
+        searchText === ""
+            ? !mainCurrencies.includes(rate.code)
+            : currencyName(rate.code).toLowerCase().includes(searchText) ||
+              rate.code.toLowerCase().includes(searchText)
     );
+
+    // The main currencies, in the order of the list
+    const mainRates = mainCurrencies.flatMap((code) => ratesData.filter((rate) => rate.code === code));
 
     // Sorted copy of the filtered rates 
     // Currencies with no change (null) always go to the end.
@@ -85,7 +110,7 @@ function Overview() {
                         onChange={(e) => setAmountText(e.target.value.replace(/[^0-9.,]/g, ""))} // Replace any invalid digit with ""
                         style={{ width: `${Math.max(amountText.length, 1) + 0.5}ch` }}
                     />
-                    {" "}<span className="overview-highlight">EUR</span>
+                    {" "}EUR
                 </h1>
 
                 {/* Show date of latest update*/}
@@ -95,7 +120,23 @@ function Overview() {
                     </p>}
             </div>
 
-            {/* Toolbar with search and sort options */}
+            {/* Main currencies */}
+            <div className="main-grid">
+                {mainRates.map((rate) =>
+                    <Link to={`/currency/${rate.code}`} className="main-card" key={rate.code}>
+                        <span className="main-name">
+                            <CurrencyFlag code={rate.code} />
+                            {currencyName(rate.code)}
+                        </span>
+                        <span className="main-value">
+                            {formatValue(rate.value * amount)} <span className="main-code">{rate.code}</span>
+                        </span>
+                        <RateChange rate={rate} />
+                    </Link>
+                )}
+            </div>
+
+            {/* Toolbar with search and sort options, for the table */}
             <div className="sort-bar">
                 {/* Search */}
                 <search className="search-box">
@@ -132,32 +173,35 @@ function Overview() {
             {ratesData.length > 0 && sortedRates.length === 0 &&
                 <p className="overview-empty">No currency matches "{search.trim()}"</p>}
 
-            {/* Display of each rates*/}
-            <div className="rate-grid">
-                {sortedRates.map((rate) =>
-                    <Link to={`/currency/${rate.code}`} className="rate-card" key={rate.code}>
-                        {/* Flag on left */}
-                        <CurrencyFlag code={rate.code} />
+            {/* All the other currencies, one per line */}
+            {sortedRates.length > 0 &&
+                <table className="rate-table">
+                    <thead>
+                        <tr>
+                            <th>Currency</th>
+                            <th className="number">Rate</th>
+                            <th className="number">Daily change</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {sortedRates.map((rate) =>
+                            <tr key={rate.code}>
+                                <td>
+                                    {/* The link covers the whole line (see .rate-link::after) */}
+                                    <Link to={`/currency/${rate.code}`} className="rate-link">
+                                        <CurrencyFlag code={rate.code} />
+                                        <span className="rate-code">{rate.code}</span>
+                                        <span className="rate-name">{currencyName(rate.code)}</span>
+                                    </Link>
+                                </td>
+                                <td className="number">{formatValue(rate.value * amount)}</td>
+                                <td className="number"><RateChange rate={rate} /></td>
+                            </tr>
+                        )}
+                    </tbody>
+                </table>}
 
-                        {/* Name and today's rate on right*/}
-                        <div className="rate-text">
-                            <span className="rate-name">{currencyName(rate.code)}</span>
-                            <span className="rate-value">{formatValue(rate.value * amount)} {rate.code}</span>
-                        </div>
-
-                        {/* Change from the previous published day on far right" */}
-                        {rate.changePct !== null &&
-                            <span
-                                className={`rate-change ${rate.changePct > 0 ? "up" : rate.changePct < 0 ? "down" : "flat"}`}
-                                title={`Change of the EUR/${rate.code} rate. Previous day: 1 EUR = ${rate.previousValue} ${rate.code}`}
-                            >
-                                {rate.changePct > 0 ? "▲" : rate.changePct < 0 ? "▼" : "•"} {Math.abs(rate.changePct).toFixed(2)}%
-                            </span>}
-                    </Link>
-                )}
-            </div>
-
-            {/* Footer note under the boxes */}
+            {/* Footer note under the table */}
             <p className="overview-note">
                 The ECB does not publish rates on weekends and public holidays: on those days the last published rates are shown.
             </p>

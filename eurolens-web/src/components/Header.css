@@ -16,22 +16,8 @@
     padding: 0.4rem 4%;
     margin-bottom: 2rem;
 
-    /* Glass effect: see-through dark with blur behind */
-    background: rgba(11, 17, 32, 0.55);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-}
-
-/* Thin glowing line at the bottom, cyan in the middle fading at the edges */
-.nav::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.5), rgba(99, 102, 241, 0.5), transparent);
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
 }
 
 /* The link around the logo: no extra space under the image */
@@ -67,7 +53,7 @@
     transition: color 0.2s;
 }
 
-/* A thin cyan line under the link, hidden (width 0) until the mouse is over it */
+/* A thin blue line under the link, hidden (width 0) until the page is open or the mouse is over it */
 .nav-links a::after {
     content: "";
     position: absolute;
@@ -76,15 +62,25 @@
     width: 0;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, #22d3ee, #6366f1);
+    background: var(--accent);
     transition: width 0.25s ease;
 }
 
-/* Mouse over a link: it turns the same blue as "Lens" in the logo and the line grows in */
+/* Page that is open, or mouse over a link: the same blue as "Lens" in the logo, and the line grows in */
+.nav-links a.active,
 .nav-links a:hover {
-    color: #22d3ee;
+    color: var(--accent);
 }
 
+.nav-links a.active::after,
 .nav-links a:hover::after {
     width: 100%;
+}
+
+/* Narrow screens: less space, so the three links fit next to the logo */
+@media (max-width: 600px) {
+    .nav-links {
+        gap: 1.2rem;
+        margin-right: 0;
+    }
 }

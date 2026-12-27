@@ -1,6 +1,6 @@
 import logo from "../assets/logo_dark_cropped.png";
 import "./Header.css"
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 
 // Top bar shown on every page: logo on the left, links to the pages on the right
 function Header() {
@@ -13,8 +13,11 @@ function Header() {
             </Link>
 
             <ul className="nav-links">
-                <li><Link to = "/"> Overview </Link></li>
-                <li><Link to = "/"> About </Link></li>
+                {/* NavLink adds the class "active" when its page is open */}
+                <li><NavLink to="/">Overview</NavLink></li>
+                <li><NavLink to="/currency">History</NavLink></li>      {/* active for every /currency/... */}
+                {/* Link, not NavLink, until the page exists: it also goes to "/" and would look active too */}
+                <li><Link to="/">About</Link></li>
             </ul>
         </nav>
     );

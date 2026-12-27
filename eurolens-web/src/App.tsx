@@ -10,7 +10,7 @@ function App() {
     <Header />
       <Routes>
         <Route path="/" element={<Overview />}/>
-        <Route path="/currency/:code" element={<CurrencyPage />} />
+        <Route path="/currency/:code?" element={<CurrencyPage />} />
       </Routes>
     </BrowserRouter>
   );
