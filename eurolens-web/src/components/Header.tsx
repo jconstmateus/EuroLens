@@ -13,11 +13,9 @@ function Header() {
             </Link>
 
             <ul className="nav-links">
-                {/* NavLink adds the class "active" when its page is open */}
                 <li><NavLink to="/">Overview</NavLink></li>
                 <li><NavLink to="/currency">History</NavLink></li>      {/* active for every /currency/... */}
-                {/* Link, not NavLink, until the page exists: it also goes to "/" and would look active too */}
-                <li><Link to="/">About</Link></li>
+                <li><NavLink to="/about">About</NavLink></li>
             </ul>
         </nav>
     );

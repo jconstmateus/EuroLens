@@ -1,19 +1,31 @@
 # EuroLens Web
 
-Frontend of EuroLens: shows the latest euro exchange rates from the ECB,
+Frontend of EuroLens: shows the latest euro exchange rates from the ECB and their history,
 read from the EuroLens API.
 
-Built with React, TypeScript and Vite.
+Built with React, TypeScript and Vite, with Recharts for the chart.
 
 > See the [main README](../README.md) for the whole project (importer, database and API).
 
 ## Features
 
-- **Overview:** one card per currency with its flag, name and the latest rate
-- **Converter:** change the amount in the title ("Worth of 100 EUR") and every card is recalculated
-- **Daily change:** change of the euro's rate since the previous published day (▲ / ▼)
-- **Sort** by the biggest rise or fall of the euro
+**Overview**
+
+- The four main currencies (USD, GBP, CHF and JPY) in cards, and the others in a table
+- **Converter:** change the amount in the title ("Worth of 100 EUR") and every value is recalculated
+- **Daily change:** ▲ / ▼ with the change of the euro's rate since the previous published day
+- **Sort** the table by the biggest rise or fall of the euro
 - **Search** by currency name or code
+
+**History**
+
+- Chart with the rates of one currency, including those no longer published
+- **Period:** 1 month, 6 months, 1 year, 5 years, all, or any two dates
+- **Highlights** of the period: highest and lowest rate, and the euro's biggest daily rise and fall
+
+**About**
+
+- What the project is, how to read the rates and where the data comes from
 
 ## How to run
 
@@ -35,12 +47,14 @@ In development, Vite forwards the `/rates` and `/currencies` requests to the API
 ```
 src/
 ├── main.tsx            entry point
-├── App.tsx             page layout: header + page
+├── App.tsx             header and the address of each page
 ├── index.css           base styles for the whole site
 ├── currencyInfo.ts     name and country of each currency code
 ├── components/
 │   ├── Header          top navigation bar
 │   └── CurrencyFlag    round flag of a currency
 └── pages/
-    └── Overview        latest rates: cards, converter, search and sort
+    ├── Overview        latest rates: cards, table, converter, search and sort
+    ├── CurrencyPage    history of one currency: chart, period and highlights
+    └── About           what the project is and where the data comes from
 ```

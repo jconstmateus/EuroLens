@@ -66,7 +66,7 @@
 }
 
 .main-card:hover {
-  border-color: #64748b;
+  border-color: #8496b5;
 }
 
 .main-name {
@@ -166,7 +166,7 @@
 }
 
 .sort-button:hover {
-  border-color: #64748b;
+  border-color: #8496b5;
 }
 
 /* The chosen order */

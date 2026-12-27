@@ -6,9 +6,9 @@
   --accent: #12bdf7;    /* the blue of the logo: only for what can be changed or is chosen */
   --background: #1c2639;
   --header: #111827;    /* top bar: darker than the page */
-  --surface: #28344b;   /* boxes, slightly lighter than the background */
-  --surface-strong: #34425d;   /* table: titles and the line under the mouse */
-  --border: #3d4b65;
+  --surface: #324059;   /* boxes, slightly lighter than the background */
+  --surface-strong: #3c4b67;   /* table: titles and the line under the mouse */
+  --border: #4f607e;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;

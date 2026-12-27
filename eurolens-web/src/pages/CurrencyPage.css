@@ -4,7 +4,7 @@
 .currency-chart {
   /* Colours of the chart, used in CurrencyPage.tsx as var(--chart-...) */
   --chart-line: var(--accent);
-  --chart-grid: #3a4760;
+  --chart-grid: #48587a;
   --chart-cursor: #8496b5;   /* vertical line under the mouse */
   --chart-text: var(--text);
   --chart-tooltip-bg: var(--header);
