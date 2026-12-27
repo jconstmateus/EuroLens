@@ -55,7 +55,7 @@ PostgreSQL         (Docker)             exchange_rates table, 220k+ rows since 1
 EuroLens.Api       (ASP.NET Core)       REST endpoints, SQL queries with Npgsql
         │
         ▼
-eurolens-web       (React + TypeScript) Overview page in the browser
+eurolens-web       (React + TypeScript) Overview, History and About pages
 ```
 
 ## Features
@@ -77,8 +77,9 @@ eurolens-web       (React + TypeScript) Overview page in the browser
 |---|---|
 | `GET /currencies` | Every currency: first and last date with data, and whether it is active |
 | `GET /rates/latest` | The latest rate of every currency, the rate of the previous published day and the change (%) |
+| `GET /rates/{code}/{from}/{to}` | The rates of one currency between two dates (both included), each with the change (%) since the previous published day |
 
-Example item from `/rates/latest`:
+For example, `/rates/USD/2026-01-01/2026-12-24`. Both `/rates` endpoints return items like this one:
 
 ```json
 {
@@ -90,15 +91,28 @@ Example item from `/rates/latest`:
 }
 ```
 
-`previousValue` and `changePct` are `null` when a currency has no rate on the previous day.
+`previousValue` and `changePct` are `null` when there is no previous rate to compare with:
+the currency has no rate on the previous day, or it is the first day of the chosen period.
 
 ### Web app (`eurolens-web`)
 
-- **Overview:** one card per currency with its flag, name and the latest rate
-- **Converter:** change the amount in the title ("Worth of 100 EUR") and every card is recalculated
-- **Daily change:** ▲ / ▼ badge with the change of the euro's rate since the previous published day
-- **Sort** by the biggest rise or fall of the euro
+**Overview**
+
+- The four main currencies (USD, GBP, CHF and JPY) in cards, and the others in a table
+- **Converter:** change the amount in the title ("Worth of 100 EUR") and every value is recalculated
+- **Daily change:** ▲ / ▼ with the change of the euro's rate since the previous published day
+- **Sort** the table by the biggest rise or fall of the euro
 - **Search** by currency name or code
+
+**History**
+
+- Chart with the rates of one currency, including those no longer published
+- **Period:** 1 month, 6 months, 1 year, 5 years, all, or any two dates
+- **Highlights** of the period: highest and lowest rate, and the euro's biggest daily rise and fall
+
+**About**
+
+- What the project is, how to read the rates and where the data comes from
 
 See [eurolens-web/README.md](eurolens-web/README.md) for details.
 
@@ -108,11 +122,14 @@ See [eurolens-web/README.md](eurolens-web/README.md) for details.
 - [x] Read and clean the CSV
 - [x] Save rates to PostgreSQL
 - [x] Incremental, idempotent load
-- [x] REST API (ASP.NET Core): currencies and latest rates with daily change
+- [x] REST API (ASP.NET Core): currencies, latest rates with daily change, and history of one currency
 - [x] Web app (React + TypeScript): Overview page with converter, search and sort
 - [x] Daily scheduled run of the importer
-- [ ] Change over longer periods (1 week, 1 month, 1 year)
-- [ ] History page with charts for each currency
+- [x] History page with a chart for each currency
+- [x] About page
+- [x] CI with GitHub Actions: lint and build on every push
+- [ ] Loading and error messages when the API does not answer
+- [ ] Insights page: most volatile currencies, unusual days and biggest changes over longer periods
 - [ ] Unit tests (xUnit)
 - [ ] Deploy online
 - [ ] Cross with World Bank and/or Eurostat data (see below)
