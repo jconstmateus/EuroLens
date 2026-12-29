@@ -61,6 +61,7 @@ function CurrencyPage() {
 
     const [currencies, setCurrencies] = useState<Currency[]>([]);       // For the menu in the title
     const [rates, setRates] = useState<Rate[]>([]);                     // Rates shown in the chart
+    const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");     // Where the request of the rates is
     const [months, setMonths] = useState<number | null>(12);            // Quick period: starts with 1 year
     const [customDates, setCustomDates] = useState<{ from: string; to: string } | null>(null);   // Dates chosen by hand
 
@@ -86,7 +87,7 @@ function CurrencyPage() {
 
         async function getCurrencies() {
             const result = await fetch('/currencies');
-            setCurrencies(await result.json());
+            if (result.ok) setCurrencies(await result.json());
         }
 
         getCurrencies();
@@ -97,10 +98,19 @@ function CurrencyPage() {
         let ignore = false;      // true when the currency or the dates changed before this answer arrived
 
         async function getCurrencyRates() {
-            const result = await fetch(`/rates/${code}/${fromDate}/${toDate}`);
-            const data = await result.json();
-            if (ignore) return;
-            setRates(data);
+            try {
+                const result = await fetch(`/rates/${code}/${fromDate}/${toDate}`);
+                if (!result.ok) throw new Error();      // If there is an error, go to the catch
+
+                const data = await result.json();
+                if (ignore) return;                     // Always after the last await
+                setRates(data);
+                setStatus("ready");
+            } catch {
+                if (ignore) return;
+                setRates([]);                           // Remove the rates of the previous currency
+                setStatus("error");
+            }
         }
 
         getCurrencyRates();
@@ -224,9 +234,11 @@ function CurrencyPage() {
                 </div>
             </div>
             
-            {/* If there is no rates */}
-            {rates.length === 0 &&
+            {/* Message to appear depending on status */}
+            {status === "ready" && rates.length === 0 &&
                 <p className="currency-empty">No {code} rates in this period</p>}
+            {status === "loading" && <p className="currency-empty">Loading rates…</p>}
+            {status === "error" && <p className="currency-empty" role="alert">Could not load the rates. Please try again later.</p>}
 
             {/* Chart */}
             <div className="currency-chart">

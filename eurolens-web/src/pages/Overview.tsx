@@ -50,6 +50,7 @@ function Overview() {
 
     // Constantes
     const [ratesData, setRatesData] = useState<Rate[]>([]);
+    const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");     // Where the request to the API is
     const [sortBy, setSortBy] = useState<SortOption>("gain");     // Starts with sorting by higher gain
     const [search, setSearch] = useState("");                     // Starts empty 
     const [amountText, setAmountText] = useState("1");            // Amount of euros to convert starts with 1, text
@@ -59,9 +60,16 @@ function Overview() {
     useEffect(() => {
 
         async function getLatestRates() {
-            const result = await fetch('/rates/latest');
-            const data = await result.json();
-            setRatesData(data);
+            try {
+                const result = await fetch('/rates/latest');    // Make the request
+                if (!result.ok) throw new Error();              // If there is an error, go to the catch
+
+                const data = await result.json();               // Else, convert from json
+                setRatesData(data);
+                setStatus("ready");
+            } catch {
+                setStatus("error");
+            }
         }
 
         getLatestRates();
@@ -119,6 +127,9 @@ function Overview() {
                         Updated {ratesData[0].date.split("-").reverse().join("/")}
                     </p>}
             </div>
+
+            {status === "loading" && <p className="overview-empty">Loading rates…</p>}
+            {status === "error" && <p className="overview-empty" role="alert">Could not load the rates. Please try again later.</p>}
 
             {/* Main currencies */}
             <div className="main-grid">
