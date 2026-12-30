@@ -50,11 +50,14 @@ src/
 ├── App.tsx             header and the address of each page
 ├── index.css           base styles for the whole site
 ├── currencyInfo.ts     name and country of each currency code
-├── components/
+├── dates.ts            dates used by more than one page
+├── components/         used by more than one page
 │   ├── Header          top navigation bar
 │   └── CurrencyFlag    round flag of a currency
-└── pages/
-    ├── Overview        latest rates: cards, table, converter, search and sort
-    ├── CurrencyPage    history of one currency: chart, period and highlights
-    └── About           what the project is and where the data comes from
+└── pages/              one folder per page, with its styles
+    ├── Overview/       latest rates: cards, table, converter, search and sort
+    ├── Currency/       history of one currency: chart, period and highlights
+    ├── Insights/       comparison of all the currencies, one file per section
+    ├── EurosWorth/     (not done yet)
+    └── About/          what the project is and where the data comes from
 ```

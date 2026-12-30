@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router"
-import { currencyInfo } from "../currencyInfo"
-import CurrencyFlag from "../components/CurrencyFlag"
+import { currencyInfo } from "../../currencyInfo"
+import CurrencyFlag from "../../components/CurrencyFlag"
 import "./Overview.css"
 
 // Same fields as the DailyRate record in the API.

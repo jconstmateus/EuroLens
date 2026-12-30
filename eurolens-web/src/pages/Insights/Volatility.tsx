@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react"
-import { currencyInfo } from "../currencyInfo"
-import { today, monthsBefore } from "../dates"
+import { currencyInfo } from "../../currencyInfo"
+import { today, monthsBefore } from "../../dates"
 import { BarChart, Bar, LabelList, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts"
-import "./Insights.css"
 
 // Same fields as the Volatility record in the API
-type Volatility = {
+type CurrencyVolatility = {
     code: string;
     value: number;
 };
@@ -17,10 +16,10 @@ const periods = [
     { label: "All", months: null },
 ];
 
-// Insights page: compares all the currencies over a period
-function Insights() {
+// Section of the Insights page: how much each currency typically moves in one day, over a period
+function Volatility() {
 
-    const [volatilities, setVolatilities] = useState<Volatility[]>([]);     // Already sorted by the API, highest first
+    const [volatilities, setVolatilities] = useState<CurrencyVolatility[]>([]);     // Already sorted by the API, highest first
     const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
     const [months, setMonths] = useState<number | null>(60);                // Period: starts with 5 years
 
@@ -57,7 +56,7 @@ function Insights() {
     }, [fromDate, toDate])
 
     return (
-        <div className="insights">
+        <section>
             <h1 className="insights-title">
                 Euro's <span className="insights-highlight">volatility</span>
             </h1>
@@ -134,8 +133,8 @@ function Insights() {
                         </BarChart>
                     </ResponsiveContainer>
                 </div>}
-        </div>
+        </section>
     );
 }
 
-export default Insights;
+export default Volatility;

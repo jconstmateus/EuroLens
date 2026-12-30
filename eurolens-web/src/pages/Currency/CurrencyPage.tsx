@@ -1,8 +1,8 @@
 import { useNavigate, useParams } from "react-router"
 import { useEffect, useState } from "react"
 import { AreaChart, Area, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts"
-import { currencyInfo } from "../currencyInfo"
-import { today, monthsBefore } from "../dates"
+import { currencyInfo } from "../../currencyInfo"
+import { today, monthsBefore } from "../../dates"
 import "./CurrencyPage.css"
 
 type Rate = {

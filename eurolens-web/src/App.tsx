@@ -1,9 +1,9 @@
-import Overview from './pages/Overview'
+import Overview from './pages/Overview/Overview'
 import Header from './components/Header'
-import CurrencyPage from './pages/CurrencyPage'
-import About from './pages/About'
-import EurosWorth from './pages/EurosWorth'
-import Insights from './pages/Insights'
+import CurrencyPage from './pages/Currency/CurrencyPage'
+import About from './pages/About/About'
+import EurosWorth from './pages/EurosWorth/EurosWorth'
+import Insights from './pages/Insights/Insights'
 
 import { BrowserRouter, Routes, Route } from 'react-router'
 
