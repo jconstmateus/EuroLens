@@ -27,5 +27,6 @@ app.UseHttpsRedirection();
 // Endpoints (each group lives in its own file in the Endpoints folder)
 app.MapCurrencyEndpoints();
 app.MapRatesEndpoints();
+app.MapInsightsEndpoints();
 
 app.Run();

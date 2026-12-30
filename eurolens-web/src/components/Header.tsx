@@ -14,7 +14,9 @@ function Header() {
 
             <ul className="nav-links">
                 <li><NavLink to="/">Overview</NavLink></li>
-                <li><NavLink to="/currency">History</NavLink></li>      {/* active for every /currency/... */}
+                <li><NavLink to="/currency">History</NavLink></li>      
+                <li><NavLink to="/insights">Insights</NavLink></li>
+                <li><NavLink to="/eurosworth">Euro's worth</NavLink></li>
                 <li><NavLink to="/about">About</NavLink></li>
             </ul>
         </nav>

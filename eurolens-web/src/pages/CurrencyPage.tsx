@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "react-router"
 import { useEffect, useState } from "react"
 import { AreaChart, Area, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts"
 import { currencyInfo } from "../currencyInfo"
+import { today, monthsBefore } from "../dates"
 import "./CurrencyPage.css"
 
 type Rate = {
@@ -28,15 +29,6 @@ const periods = [
     { label: "5Y", months: 60 },
     { label: "All", months: null },
 ];
-
-const today = () => new Date().toISOString().slice(0, 10);        // "2026-12-26", the format the API expects
-
-// Get the previous date with the months specified
-function monthsBefore(day: string, months: number) {
-    const date = new Date(day);
-    date.setUTCMonth(date.getUTCMonth() - months);
-    return date.toISOString().slice(0, 10);
-}
 
 // Format date for under the chart
 function formatDay(date: string) {
@@ -237,8 +229,9 @@ function CurrencyPage() {
             {/* Message to appear depending on status */}
             {status === "ready" && rates.length === 0 &&
                 <p className="currency-empty">No {code} rates in this period</p>}
-            {status === "loading" && <p className="currency-empty">Loading rates…</p>}
-            {status === "error" && <p className="currency-empty" role="alert">Could not load the rates. Please try again later.</p>}
+            {status === "loading" && <p className="overview-empty">Loading rates…</p>}
+            {status === "error" && <p className="overview-empty" role="alert">Could not load the rates. Please try again later.</p>}
+
 
             {/* Chart */}
             <div className="currency-chart">

@@ -1,0 +1,48 @@
+/* Styles for the Insights page (the site's colours are in index.css) */
+
+.insights {
+  padding: 0 15px 2rem;
+  text-align: left;
+}
+
+/* Title: same look as the other pages */
+.insights-title {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+/* Part of the title in blue */
+.insights-highlight {
+  color: var(--accent);
+}
+
+/* Explanation under the title */
+.insights-text {
+  margin-bottom: 18px;
+  font-size: 17px;
+}
+
+/* The buttons use .period-button, from CurrencyPage.css */
+.insights-periods {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+/* Box around the chart: same look as the one on the History page */
+.insights-chart {
+  --chart-tooltip-bg: var(--header);   /* used by .chart-tooltip, from CurrencyPage.css */
+
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+/* Narrow screens: less space inside the box, more for the bars */
+@media (max-width: 600px) {
+  .insights-chart {
+    padding: 12px 6px;
+  }
+}

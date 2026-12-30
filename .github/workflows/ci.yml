@@ -1,5 +1,3 @@
-# CI: GitHub runs these checks on every push and pull request.
-# A green tick on the commit means everything passed; a red cross means something is broken.
 name: CI
 
 on:
@@ -12,7 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  # React app: same commands as "npm run lint" and "npm run build" on your computer
+
+  # React app: runs ESLint and the build
   web:
     runs-on: ubuntu-latest
     defaults:
@@ -23,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npm ci          # installs exactly the versions in package-lock.json
+      - run: npm ci          # clean install, with the exact versions in package-lock.json
       - run: npm run lint
       - run: npm run build
 
