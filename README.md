@@ -23,6 +23,14 @@ and shows it in a React web app.
     <td align="center"><sub><b>Overview</b>: latest rates with converter, search and sort</sub></td>
     <td align="center"><sub><b>Currency page</b>: history since 1999, with highs, lows and biggest moves</sub></td>
   </tr>
+  <tr>
+    <td width="50%"><img alt="Insights page with the volatility of each currency" src="https://github.com/user-attachments/assets/b8af7a92-d0dc-4b71-ba6a-2cb2f7bb3508"></td>
+    <td width="50%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Insights</b>: how much the euro typically moves against each currency in one day</sub></td>
+    <td></td>
+  </tr>
 </table>
 
 ## Data source
