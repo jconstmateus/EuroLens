@@ -15,7 +15,7 @@ function App() {
         <Route path="/" element={<Overview />}/>
         <Route path="/currency/:code?" element={<CurrencyPage />} />
         <Route path="/about" element={<About />} />
-        <Route path="/insights" element={<Insights />} />
+        <Route path="/insights/:section?" element={<Insights />} />
         <Route path="/eurosworth" element={<EurosWorth />} />
       </Routes>
     </BrowserRouter>

@@ -5,6 +5,33 @@
   text-align: left;
 }
 
+/* Links to each section, side by side with a line under them */
+.insights-tabs {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.insights-tabs a {
+  padding: 8px 0;
+  margin-bottom: -1px;                    /* the blue line covers the grey one */
+  border-bottom: 2px solid transparent;
+  color: var(--text);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.insights-tabs a:hover {
+  color: var(--text-h);
+}
+
+/* The section that is open (NavLink adds the class "active") */
+.insights-tabs a.active {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
 /* Title: same look as the other pages */
 .insights-title {
   margin: 0 0 8px;
@@ -38,6 +65,23 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
+}
+
+/* Unusual days: the table is .rate-table, from Overview.css, without its side margins */
+.insights-table {
+  width: 100%;
+  margin: 0;
+}
+
+.insights-date {
+  white-space: nowrap;
+}
+
+/* Flag, code and name in one line */
+.insights-currency {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 /* Narrow screens: less space inside the box, more for the bars */
