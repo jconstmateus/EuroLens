@@ -98,6 +98,59 @@ public static class InsightsEndpoints
             return results;
 
         });
+
+        // GET /biggest-moves/from/to: how much the euro rose or fell against each currency, between two dates
+        app.MapGet("/biggest-moves/{from}/{to}", async (DateOnly from, DateOnly to, NpgsqlDataSource db) => {
+            
+            const string sql = """
+                WITH period AS (        -- one line per currency: its first and last day with a rate in the period
+                    SELECT currency,
+                           MIN(rate_date) AS first_date,
+                           MAX(rate_date) AS last_date
+                    FROM exchange_rates
+                    WHERE rate_date BETWEEN $1 AND $2
+                    GROUP BY currency
+                )
+
+                SELECT period.currency,
+                       ROUND((last.rate / first.rate - 1) * 100, 2) AS change_pct
+                FROM period
+
+                JOIN exchange_rates AS first        -- the rate on the first day
+                  ON first.currency = period.currency
+                 AND first.rate_date = period.first_date
+
+                JOIN exchange_rates AS last         -- the rate on the last day
+                  ON last.currency = period.currency
+                 AND last.rate_date = period.last_date
+
+                -- only currencies with rates from the start to the end of the period, to compare the same time
+                WHERE period.first_date = (SELECT MIN(first_date) FROM period)
+                  AND period.last_date = (SELECT MAX(last_date) FROM period)
+                ORDER BY change_pct DESC
+                """;
+
+            
+            await using var command = db.CreateCommand(sql);
+            command.Parameters.AddWithValue(from);                      // $1: first date
+            command.Parameters.AddWithValue(to);                        // $2: last date
+            await using var reader = await command.ExecuteReaderAsync();
+
+            // Read each row into a BiggestMove
+            // (columns: 0 = currency, 1 = change_pct)
+            var results = new List<BiggestMove>();
+            while (await reader.ReadAsync())
+            {
+                results.Add(new BiggestMove(
+                    reader.GetString(0),
+                    reader.GetDecimal(1)));
+            }
+
+            // ASP.NET turns the list into JSON
+            return results;
+
+        });
+        
         
     }
 

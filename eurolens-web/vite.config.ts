@@ -10,7 +10,8 @@ export default defineConfig({
       '/currencies': 'http://localhost:5267',
       '/rates': 'http://localhost:5267',
       '/volatility': 'http://localhost:5267',
-      '/unusual-days': 'http://localhost:5267'
+      '/unusual-days': 'http://localhost:5267',
+      '/biggest-moves': 'http://localhost:5267'
     },
   },
 })
