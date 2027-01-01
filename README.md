@@ -16,20 +16,26 @@ and shows it in a React web app.
 
 <table>
   <tr>
-    <td width="50%"><img alt="Overview page" src="https://github.com/user-attachments/assets/a3b1a05c-f4aa-47db-a35b-03e23efd8c33" alt="Overview page with one card per currency"></td>
-    <td width="50%"><img alt="History page" src="https://github.com/user-attachments/assets/0c480a75-8afe-4222-9526-5f7e755cf8b9" alt="Currency page with the history chart of one currency"></td>
+    <td width="50%"><img alt="Overview page with the latest rates" src="https://github.com/user-attachments/assets/558eb77f-9656-417c-9823-227df34be60b"></td>
+    <td width="50%"><img alt="History page with the chart of one currency" src="https://github.com/user-attachments/assets/e549cfca-9508-4f79-8285-0b2dd5c08f55"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>Overview</b>: latest rates with converter, search and sort</sub></td>
-    <td align="center"><sub><b>Currency page</b>: history since 1999, with highs, lows and biggest moves</sub></td>
+    <td align="center"><sub><b>History</b>: one currency since 1999, with its highs, lows and biggest daily changes</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img alt="Insights page with the volatility of each currency" src="https://github.com/user-attachments/assets/b8af7a92-d0dc-4b71-ba6a-2cb2f7bb3508"></td>
-    <td width="50%"></td>
+    <td width="50%"><img alt="Insights page: volatility of each currency" src="https://github.com/user-attachments/assets/2d103772-bb62-4501-b4c9-ee1f312ac006"></td>
+    <td width="50%"><img alt="Insights page: most unusual days" src="https://github.com/user-attachments/assets/b5e1ad78-48fb-4605-a504-a86d6c41d16c"></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>Insights</b>: how much the euro typically moves against each currency in one day</sub></td>
-    <td></td>
+    <td align="center"><sub><b>Insights, volatility</b>: how much the euro typically moves against each currency in one day</sub></td>
+    <td align="center"><sub><b>Insights, unusual days</b>: days since 1999 when the euro rose or fell far more than usual</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img width="50%" alt="Insights page: biggest moves" src="https://github.com/user-attachments/assets/a1e61aa7-b070-4f9a-8930-d7f7e764e8cf"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub><b>Insights, biggest moves</b>: currencies against which the euro rose and fell the most over a period</sub></td>
   </tr>
 </table>
 
