@@ -32,7 +32,7 @@ and shows it in a React web app.
     <td align="center"><sub><b>Insights, unusual days</b>: days since 1999 when the euro rose or fell far more than usual</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img width="50%" alt="Insights page: biggest moves" src="https://github.com/user-attachments/assets/a1e61aa7-b070-4f9a-8930-d7f7e764e8cf"></td>
+    <td colspan="2" align="center"><img width="50%" alt="Insights page: biggest moves" src="https://github.com/user-attachments/assets/2a00f1f0-a64c-4727-a076-73d29a856502"></td>
   </tr>
   <tr>
     <td colspan="2" align="center"><sub><b>Insights, biggest moves</b>: currencies against which the euro rose and fell the most over a period</sub></td>
