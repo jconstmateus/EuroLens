@@ -128,6 +128,8 @@ function Overview() {
                     </p>}
             </div>
 
+            <p className="overview-text">What your euros are worth at the latest rates, and the change since the previous ones.</p>
+
             {status === "loading" && <p className="overview-empty">Loading rates…</p>}
             {status === "error" && <p className="overview-empty" role="alert">Could not load the rates. Please try again later.</p>}
 

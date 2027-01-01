@@ -63,7 +63,7 @@ PostgreSQL         (Docker)             exchange_rates table, 220k+ rows since 1
 EuroLens.Api       (ASP.NET Core)       REST endpoints, SQL queries with Npgsql
         │
         ▼
-eurolens-web       (React + TypeScript) Overview, History and About pages
+eurolens-web       (React + TypeScript) Overview, History, Insights and About pages
 ```
 
 ## Features
@@ -86,6 +86,9 @@ eurolens-web       (React + TypeScript) Overview, History and About pages
 | `GET /currencies` | Every currency: first and last date with data, and whether it is active |
 | `GET /rates/latest` | The latest rate of every currency, the rate of the previous published day and the change (%) |
 | `GET /rates/{code}/{from}/{to}` | The rates of one currency between two dates (both included), each with the change (%) since the previous published day |
+| `GET /volatility/{from}/{to}` | The volatility of each active currency between two dates: the standard deviation of its daily change (%) |
+| `GET /unusual-days` | The 10 days with the biggest daily change compared with what is normal for that currency |
+| `GET /biggest-moves/{from}/{to}` | The change (%) of the euro against each currency from the start to the end of the period |
 
 For example, `/rates/USD/2026-01-01/2026-12-24`. Both `/rates` endpoints return items like this one:
 
@@ -118,6 +121,12 @@ the currency has no rate on the previous day, or it is the first day of the chos
 - **Period:** 1 month, 6 months, 1 year, 5 years, all, or any two dates
 - **Highlights** of the period: highest and lowest rate, and the euro's biggest daily rise and fall
 
+**Insights**, comparing all the currencies
+
+- **Volatility:** how much the euro typically moves against each currency in one day (standard deviation of the daily change)
+- **Unusual days:** the 10 days since 1999 when a currency moved furthest from its own normal
+- **Biggest moves:** the currencies against which the euro rose and fell the most over a period
+
 **About**
 
 - What the project is, how to read the rates and where the data comes from
@@ -136,8 +145,8 @@ See [eurolens-web/README.md](eurolens-web/README.md) for details.
 - [x] History page with a chart for each currency
 - [x] About page
 - [x] CI with GitHub Actions: lint and build on every push
-- [ ] Loading and error messages when the API does not answer
-- [ ] Insights page: most volatile currencies, unusual days and biggest changes over longer periods
+- [x] Loading and error messages when the API does not answer
+- [x] Insights page: volatility, unusual days and biggest moves
 - [ ] Unit tests (xUnit)
 - [ ] Deploy online
 - [ ] Cross with World Bank and/or Eurostat data (see below)

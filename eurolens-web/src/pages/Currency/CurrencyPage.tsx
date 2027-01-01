@@ -171,6 +171,8 @@ function CurrencyPage() {
                 </span>
             </h1>
 
+            <p className="currency-text">How the value of 1 euro has changed against the chosen currency, between the chosen dates.</p>
+
             {/* Select the custom dates */}
             {/* FROM */}
             <div className="currency-dates">

@@ -3,7 +3,7 @@
 Frontend of EuroLens: shows the latest euro exchange rates from the ECB and their history,
 read from the EuroLens API.
 
-Built with React, TypeScript and Vite, with Recharts for the chart.
+Built with React, TypeScript and Vite, with Recharts for the charts.
 
 > See the [main README](../README.md) for the whole project (importer, database and API).
 
@@ -23,6 +23,12 @@ Built with React, TypeScript and Vite, with Recharts for the chart.
 - **Period:** 1 month, 6 months, 1 year, 5 years, all, or any two dates
 - **Highlights** of the period: highest and lowest rate, and the euro's biggest daily rise and fall
 
+**Insights**, comparing all the currencies
+
+- **Volatility:** how much the euro typically moves against each currency in one day (standard deviation of the daily change)
+- **Unusual days:** the 10 days since 1999 when a currency moved furthest from its own normal
+- **Biggest moves:** the currencies against which the euro rose and fell the most over a period
+
 **About**
 
 - What the project is, how to read the rates and where the data comes from
@@ -39,7 +45,7 @@ npm run dev
 
 Then open the address Vite shows (usually `http://localhost:5173`).
 
-In development, Vite forwards the `/rates` and `/currencies` requests to the API
+In development, Vite forwards the API requests (`/rates`, `/currencies`, `/volatility`...) to the API
 (see `vite.config.ts`), so the browser only talks to one address.
 
 ## Structure

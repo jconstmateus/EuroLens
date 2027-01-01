@@ -18,11 +18,18 @@
 
 /* Title: same look as .overview-title, lined up with the left edge of the chart box */
 .currency-title {
-  margin: 0 15px 18px;
+  margin: 0 15px 8px;
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text-h);
+  text-align: left;
+}
+
+/* Explanation under the title */
+.currency-text {
+  margin: 0 15px 18px;
+  font-size: 17px;
   text-align: left;
 }
 

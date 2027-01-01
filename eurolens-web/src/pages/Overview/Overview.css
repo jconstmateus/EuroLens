@@ -42,6 +42,13 @@
   font-size: 14px;
 }
 
+/* Explanation under the title */
+.overview-text {
+  margin: 8px 15px 0;
+  font-size: 17px;
+  text-align: left;
+}
+
 /* Main currencies: 4 side by side, 2 on a narrow screen */
 .main-grid {
   display: grid;
